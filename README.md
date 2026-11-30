@@ -1,6 +1,6 @@
 # sdg-game-projekti
 
-2 peliä ja 2 peliä "work in progress" sumennettuna
+3 peli "work in progress" sumennettuna
 
 Peli 1:
 Värimuisti peli (Simon) 
@@ -13,8 +13,4 @@ Arvaa numero
 Peli 3:
 GTA VII:
 sumennettu, work in progress. työmaa värinauha
-
-Peli 4:
-peli X:
-sumennettu, work in progress, työmaa värinauha
 
