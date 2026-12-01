@@ -29,8 +29,7 @@ function setupstartButton (){
             console.log(card.dataset.game , difficulty)
     localStorage.setItem("selectedGame", card.dataset.game);
         localStorage.setItem("selectedDifficulty", difficulty);
-             window.location.href = "amjadGame.html";
-        })
+        window.location.href = "/amjadGame";        })
     }
 }
 setupstartButton();
