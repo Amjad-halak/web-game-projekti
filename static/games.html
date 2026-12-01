@@ -22,7 +22,7 @@
             <div class="player-box">
                 <div class="player-avatar">Ava</div>
                 <div class="player-info">
-                    <span id="player-name">pelaaja:</span>
+                    <span id="player-name">{{ session.get('username', 'pelaaja:') }}</span>
                     <span id="player-score">0 pts</span>
                 </div>
             </div>
