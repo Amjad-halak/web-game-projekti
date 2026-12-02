@@ -43,7 +43,43 @@
                             class="center-button"
                             form="player_form">             
                 </div>
+
+            <div class="i_row3_5">
+                <h1>Pick your avatar</h1>
+            </div>
+            
+            <div class="i_row4">
+                
+                <label>
+                    <input type="radio" name="avatar" id="apina1"
+                    value="apina1.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename = 'img/apina1.jpg')}}">
+                </label>
+                
+                <label>
+                    <input type="radio" name="avatar" id="apina2"
+                    value="apina2.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename ='img/apina2.jpg')}}">
+
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" id="apina3"
+                    value="apina3.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename = 'img/apina3.jpg')}}">
+                </label>
+
+                <label><input type="radio" name="avatar" id="apina4"
+                    value="apina4.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename ='img/apina4.jpg')}}">
+                </label>
+                
+            </div>
         </div>
+
+
+
+
     </div>
     
 </body>

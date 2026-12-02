@@ -38,7 +38,7 @@ body {
     max-width: 100%;
     max-height: 100px;
     object-fit: contain;
-    transform: scale(4.5);
+    
 }
 
 .top-bar a {
@@ -59,9 +59,14 @@ body {
 .top-center {
     justify-content: center;
  }
+
+ .top-center img {
+    transform: scale(4.5);
+ }
  
 .top-right {
     justify-content: flex-end;
+    
 }
 
 .i_CenterDiv {
@@ -102,6 +107,37 @@ body {
     height: 10%;
 }
 
+.i_row3_5 {
+    display: flex;
+    height: 10%;
+    justify-content: center;
+    align-items: center;
+}
+
+.i_row4 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.i_row4 input[type="radio"] { /* tekee napeista näkymättömiä */
+    position: absolute;
+    opacity: 0;
+} 
+
+.i_row4 input:checked + img { /*näyttää mikä on valittu */
+    border-color: blue;
+}
+
+.i_row4 img {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #000000;
+}
+
+.i_row4 in
+
 .i_CenterDiv h1, .m_CenterDiv h1{
     align-items: center;
     text-align: center;
@@ -122,6 +158,8 @@ body {
     justify-self: center;
 
 }
+
+
 
 .m_CenterDiv {
     display: grid;
@@ -216,6 +254,14 @@ body {
     justify-content: center;
     align-items: center;
     font-size: 11px;
+    overflow: hidden;
+}
+
+.player-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .player-info {
