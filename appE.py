@@ -21,6 +21,10 @@ def mainmenu():
     
     return render_template('mainmenu.html')
 
+@app.route('/epeli')
+def epeli():
+    return render_template('epeli.html')
+
 if __name__ == '__main__':
     app.run(debug=True)
     
