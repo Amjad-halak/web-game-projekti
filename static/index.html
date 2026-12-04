@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="{{url_for('static', filename='epeli.js')}}" defer></script>
+    <title>Tervetuloa Arcadiaan</title>
+</head>
+
+<body>
+    <div class="parent">
+
+        <header class="top-bar">
+            <div class="top-left"></div>
+
+            <div class="top-center">
+                <img src="{{url_for('static', filename='img/Arcadia.png')}}" alt="logo" />
+            </div>
+
+            <div class="top-right"></div>
+        </header>
+
+        <div class="i_CenterDiv">
+            <div class="i_row1">
+                <h1>Welcum to Arcadia!</h1> 
+                <h2>Enter your name to start the game</h2>
+            </div>
+
+            <div class="i_row2">
+                      
+            <form id="player_form" class="name_form" action="/menu" method="post">
+                <input  type="text"
+                        name="username"
+                        class="name_input"
+                        placeholder="Enter your name here" required>
+            </form>
+            </div>
+
+                <div class="i_row3">  
+                    <input  type="submit"
+                            value="Confirm" 
+                            class="center-button"
+                            form="player_form">             
+                </div>
+
+            <div class="i_row3_5">
+                <h1>Pick your avatar</h1>
+            </div>
+            
+            <div class="i_row4">
+                
+                <label>
+                    <input type="radio" name="avatar" id="apina1"
+                    value="apina1.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename = 'img/apina1.jpg')}}">
+                </label>
+                
+                <label>
+                    <input type="radio" name="avatar" id="apina2"
+                    value="apina2.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename ='img/apina2.jpg')}}">
+
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" id="apina3"
+                    value="apina3.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename = 'img/apina3.jpg')}}">
+                </label>
+
+                <label><input type="radio" name="avatar" id="apina4"
+                    value="apina4.jpg" form="player_form" checked>
+                    <img src="{{ url_for ('static', filename ='img/apina4.jpg')}}">
+                </label>
+                
+            </div>
+        </div>
+
+
+
+
+    </div>
+    
+</body>
+</html>
