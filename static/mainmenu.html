@@ -20,12 +20,13 @@
 
             <div class="top-right">
                 <a href="mainmenu.html" class="player-link">
-            <div class="player-box">
+
+            <div class="player-box"> <!--Pelaajan kuva-->
                 <div class="player-avatar">
                     <img src="{{ url_for ('static', filename='img/'+ session.get('avatar', 'apina.jpg'))}}" alt="player-avatar">
                 </div>
 
-                <div class="player-info">
+                <div class="player-info"> <!--Pelaajan tiedot-->
                     <span id="player-name">{{session.get('username') }}</span>
                     <span id="player-score">0 pts</span>
                 </div>

@@ -9,30 +9,40 @@
 </head>
 
 <body>
-    <div class="parent">
+<div class="parent">
+    <header class="top-bar">
+        <div class="top-left"></div>
 
-        <header class="top-bar">
-            <div class="top-left"></div>
+        <div class="top-center">
+        <img src="{{url_for('static', filename='img/Arcadia.png')}}" alt="logo" />
+        </div>
 
-            <div class="top-center">
-                <img src="{{url_for('static', filename='img/Arcadia.png')}}" alt="logo" />
+        <div class="top-right">
+            <a href="mainmenu.html" class="player-link">
+            <div class="player-box">
+                <div class="player-avatar"> <!-- pelaajan  kuva-->
+                    <img src="{{ url_for ('static', filename='img/'+ session.get('avatar', 'apina.jpg'))}}" alt="player-avatar">
+                </div>
+
+                <div class="player-info"> <!--Pelaajan tiedot-->
+                    <span id="player-name">{{session.get('username') }}</span>
+                    <span id="player-score">0 pts</span>
+                </div>    
             </div>
+        </div>
+    </header>
 
-            <div class="top-right"></div>
-        </header>
-
-        <div class="p_CenterDiv">
-            <div class="arvaus">
-
-                
-            </div>
-                
+    <div class="p_CenterDiv">
+        <div class="arvaus">
+            <form>
+                <input type="text" name="arvaus" id="arvaus_paikka" placeholder="Kirjoita veikkauksesi tähän">
+                <label>
+                <input type="submit" name="arvaus" id="arvaus_nappi">
+                </label>
+            </form>    
+        </div>     
     </div>
-
-
-
-
-    </div>
+</div>
     
 </body>
 </html>
