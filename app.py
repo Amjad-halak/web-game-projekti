@@ -1,4 +1,4 @@
-from flask import Flask, render_template, session
+from flask import Flask, render_template ,session , request
 
 app = Flask(__name__, template_folder="static")
 app.secret_key = "arcadia"
@@ -13,7 +13,7 @@ def games_page():
 @app.route("/how_to", methods=["GET", "POST"])
 
 def ohjeet_page():
-    return render_template("how to play.html")
+    return render_template("how_to.html")
 
 @app.route("/amjadGame")
 
@@ -23,3 +23,19 @@ def amjad_game_page():
 if __name__ == "__main__":
     app.run(debug=True ,port=5001)
 
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/menu', methods=['POST', 'GET'])
+def mainmenu():
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        if username:
+            session['username'] = username
+    return render_template('mainmenu.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+    

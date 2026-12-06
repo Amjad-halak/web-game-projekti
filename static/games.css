@@ -6,7 +6,7 @@ body {
 }
 
 .top-bar {
-    display :grid;
+    display: grid;
     grid-template-columns: repeat(3, 1fr);
     padding: 15px 30px;
     background-color: #f4f4f0;
@@ -14,7 +14,6 @@ body {
     height: 120px;
     overflow: hidden;
 }
-
 
 .top-bar a {
     text-decoration: none;
