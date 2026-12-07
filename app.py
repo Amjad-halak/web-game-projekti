@@ -1,12 +1,12 @@
 import json
 import os
-from flask import Flask, render_template, request, jsonify, session   
+from flask import Flask, render_template, request, jsonify, session
 import minigame
 
-
-app = Flask(__name__, template_folder="static")   
-app.secret_key = "arcadia"
+app = Flask(__name__, template_folder="static")
 TIEDOSTO = "data/scores.json"
+
+app.secret_key = "ripuli"
 
 
 def lue_pisteet():
@@ -23,25 +23,24 @@ def tallenna_pisteet(data):
         json.dump(data, f, indent=2, ensure_ascii=False)
 
 
+# etusivu ja nimen kysely sivu
 @app.route("/")
 def index():
     return render_template("index.html")
 
-@app.route("/menu", methods=["GET", "POST"])
+
+# mainmenu
+@app.route('/menu', methods=['POST', 'GET'])
 def mainmenu():
-    if request.method == "POST":
-        username = request.form.get("username", "").strip()
-        avatar = request.form.get("avatar")
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        avatar = request.form.get('avatar')
         if username:
-            session["username"] = username
-        if avatar in ["apina1.jpg", "apina2.jpg", "apina3.jpg", "apina4.jpg"]:
-            session["avatar"] = avatar
-    return render_template("mainmenu.html")
+            session['username'] = username
+        if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
+            session['avatar'] = avatar
+    return render_template('mainmenu.html')
 
-
-@app.route("/epeli")
-def epeli():
-    return render_template("epeli.html")
 
 # ---------- Amjad ----------
 @app.route("/games", methods=["GET", "POST"])
@@ -58,6 +57,7 @@ def ohjeet_page():
 @app.route("/ShbShb")
 def amjad_game_page():
     return render_template("ShbShb.html")
+
 
 @app.route("/api/player", methods=["POST"])
 def aseta_pelaaja():
@@ -139,6 +139,7 @@ def hae_pistetaulukko():
     pelaajat.sort(key=lambda p: p["total_score"], reverse=True)
     return jsonify(pelaajat[:10])
 
+
 @app.route("/api/minigame/kentta", methods=["GET"])
 def hae_minigame_kentta():
     kentta = minigame.luo_kentta()
@@ -149,6 +150,11 @@ def hae_minigame_kentta():
     })
 
 
+@app.route('/epeli')
+def epeli():
+    return render_template('epeli.html')
+
+
 @app.route("/api/minigame/tarkista", methods=["POST"])
 def tarkista_minigame_reitti():
     data = request.get_json() or {}
@@ -157,5 +163,7 @@ def tarkista_minigame_reitti():
 
     ok, viesti = minigame.tarkista_polku(reitti)
     return jsonify({"ok": ok, "viesti": viesti})
+
+
 if __name__ == "__main__":
     app.run(debug=True)
