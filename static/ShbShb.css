@@ -1,0 +1,212 @@
+.game-box {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 20px 25px;
+    background-color: var(--bg-card);
+    border: 2px solid var(--neon-green);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
+}
+
+.game-box h1 {
+    margin: 0 0 10px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+.hud {
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#timer {
+    color: var(--neon-pink);
+    min-width: 60px;
+}
+
+#status {
+    color: var(--neon-pink);
+    font-size: 22px;
+    font-weight: bold;
+    height: 30px;
+    margin-bottom: 10px;
+}
+
+#cat-box {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+#cat-box.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-8px); }
+    75%      { transform: translateX(8px); }
+}
+
+#cat-face {
+    width: 130px;
+    height: 130px;
+}
+
+.cat-state {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.cat-state.active {
+    display: block;
+}
+
+.cat-state img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    gap: 14px;
+    max-width: 480px;
+    margin: 0 auto 20px;
+}
+
+.pad {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 3px solid var(--c);
+    border-radius: 14px;
+    opacity: 0.55;
+    transition: background-color 0.08s, box-shadow 0.08s,
+                opacity 0.08s, transform 0.08s;
+}
+
+.pad.green  { --c: #39FF14; }
+.pad.pink   { --c: #FF10F0; }
+.pad.cyan   { --c: #00F5D4; }
+.pad.yellow { --c: #FFE600; }
+.pad.orange { --c: #FF5E00; }
+.pad.purple { --c: #B537F2; }
+.pad.blue   { --c: #1F51FF; }
+.pad.red    { --c: #FF073A; }
+
+.pad.off {
+    display: none;
+}
+
+.pad.lit,
+body.smash .pad.lit {
+    background-color: var(--c);
+    opacity: 1;
+    box-shadow: 0 0 30px var(--c), 0 0 60px var(--c);
+    transform: scale(1.06);
+}
+
+.pad,
+#cat-face {
+    cursor: url("/static/img/slipper.png") 16 16, pointer;
+}
+
+.pad:active,
+#cat-face:active,
+body.smacking .pad,
+body.smacking #cat-face {
+    cursor: url("/static/img/slipper_hit.png") 16 16, pointer;
+}
+
+body.smash .pad {
+    opacity: 0.9;
+}
+
+#start-btn,
+#again-btn,
+.back-link {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--neon-green);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+#start-btn:hover,
+#again-btn:hover {
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+#start-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.back-link {
+    background-color: var(--neon-pink);
+    margin-left: 10px;
+}
+
+.back-link:hover {
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+#overlay,
+#cat-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(13, 14, 21, 0.9);
+}
+
+#overlay.hidden,
+#cat-warning.hidden {
+    display: none;
+}
+
+.overlay-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--neon-pink);
+    border-radius: 8px;
+    padding: 30px 40px;
+    text-align: center;
+    box-shadow: 0 0 25px var(--neon-pink);
+}
+
+#overlay-title {
+    color: var(--neon-green);
+    font-size: 32px;
+    margin-top: 0;
+}
+
+#cat-warning h2 {
+    color: var(--neon-pink);
+    font-size: 30px;
+    margin-top: 0;
+}
+
+#cat-warning button {
+    padding: 12px 30px;
+    background-color: var(--neon-pink);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}

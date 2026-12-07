@@ -1,37 +1,56 @@
-"use strict"
+"use strict";
 
-function setupDifficultyButtons (){
-const diffButtons = document.querySelectorAll(`.diff-btn`)
+const gameRoutes = {
+    game1: "/ShbShb",      // amjad
+    game2: "/epeli",       // Elias
+    game3: "/minigame"     // Jussi 
+};
 
+function loadScore() {
+    const scoreText = document.getElementById("player-score");
+    const nameText = document.getElementById("player-name");
+    const playerName = (nameText ? nameText.textContent.trim() : "") || localStorage.getItem("nickname") || "pelaaja";
 
-for (const btn of diffButtons){
-    btn.addEventListener("click" , function (){
-        console.log(btn.dataset.diff)
-        const group = btn.parentElement
-        const groupButtons = group.querySelectorAll(".diff-btn")
-    for(const button of groupButtons){
-        button.classList.remove("active")
-}
-    btn.classList.add("active")
-        
+    fetch("/api/player", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nickname: playerName })
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+        if (scoreText && data.total_score !== undefined) {
+            scoreText.textContent = data.total_score + " pts";
+        }
     });
 }
-} 
-setupDifficultyButtons();
+loadScore();
 
-function setupstartButton (){
-    const startButton = document.querySelectorAll(".start-btn")
-    for (const btn of startButton){
-        btn.addEventListener("click" , function (){
-            const card = btn.closest(".game-card")
-            const activeDiffBtn = card.querySelector(".diff-btn.active")
-            const difficulty = activeDiffBtn.dataset.diff
-            console.log(card.dataset.game , difficulty)
-    localStorage.setItem("selectedGame", card.dataset.game);
-        localStorage.setItem("selectedDifficulty", difficulty);
-        window.location.href = "/amjadGame";     
-    // window.location.href = `/${card.dataset.game}`;   suunutattu peli 
- })
+function setupDifficultyButtons() {
+    const diffButtons = document.querySelectorAll(".diff-btn");
+    for (const btn of diffButtons) {
+        btn.addEventListener("click", function () {
+            const groupButtons = btn.parentElement.querySelectorAll(".diff-btn");
+            for (const button of groupButtons) {
+                button.classList.remove("active");
+            }
+            btn.classList.add("active");
+        });
     }
 }
-setupstartButton();
+setupDifficultyButtons();
+
+function setupStartButtons() {
+    const startButtons = document.querySelectorAll(".start-btn");
+    for (const btn of startButtons) {
+        btn.addEventListener("click", function () {
+            const card = btn.closest(".game-card");
+            const difficulty = card.querySelector(".diff-btn.active").dataset.diff;
+            const game = card.dataset.game;
+
+            localStorage.setItem("selectedGame", game);
+            localStorage.setItem("selectedDifficulty", difficulty);
+            window.location.href = gameRoutes[game];
+        });
+    }
+}
+setupStartButtons();

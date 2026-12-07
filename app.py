@@ -1,7 +1,6 @@
 import json
 import os
 from flask import Flask, render_template, request, jsonify, session   
-
 import minigame
 
 
@@ -28,6 +27,22 @@ def tallenna_pisteet(data):
 def index():
     return render_template("index.html")
 
+@app.route("/menu", methods=["GET", "POST"])
+def mainmenu():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        avatar = request.form.get("avatar")
+        if username:
+            session["username"] = username
+        if avatar in ["apina1.jpg", "apina2.jpg", "apina3.jpg", "apina4.jpg"]:
+            session["avatar"] = avatar
+    return render_template("mainmenu.html")
+
+
+@app.route("/epeli")
+def epeli():
+    return render_template("epeli.html")
+
 # ---------- Amjad ----------
 @app.route("/games", methods=["GET", "POST"])
 def games_page():
@@ -40,9 +55,9 @@ def ohjeet_page():
     return render_template("how_to.html")
 
 
-@app.route("/amjadGame")
+@app.route("/ShbShb")
 def amjad_game_page():
-    return render_template("amjadGame.html")
+    return render_template("ShbShb.html")
 
 @app.route("/api/player", methods=["POST"])
 def aseta_pelaaja():
