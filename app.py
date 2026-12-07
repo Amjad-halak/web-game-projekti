@@ -2,6 +2,7 @@ import json
 import os
 from flask import Flask, render_template, request, jsonify, session
 import minigame
+from epeli import attempt, generate_answer
 
 app = Flask(__name__, template_folder="static")
 TIEDOSTO = "data/scores.json"

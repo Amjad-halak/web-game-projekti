@@ -1,11 +1,19 @@
-body {
+:root {
+  --bg-dark: #0D0E15;
+  --bg-card: #181A27;
+  --neon-green: #39FF14;
+  --neon-pink: #FF10F0;
+  --text-light: #F8F9FA;
+}
+
+.body {
     margin: 0;
     background: linear-gradient(to bottom, #152331, #000000);
     background: white;
     color: #111;
     font-family: sans-serif;
 }
-
+ 
 .parent {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -13,7 +21,6 @@ body {
     gap: 5px;
     width: 100%;
     height: 100vh;
-
 }
     
 .top-bar {
@@ -68,7 +75,7 @@ body {
     justify-content: flex-end;
     
 }
-
+  /*i_ = index related*/
 .i_CenterDiv {
     width: 700px;
     height: 500px;
@@ -136,14 +143,12 @@ body {
     border: 2px solid #000000;
 }
 
-.i_row4 in
-
 .i_CenterDiv h1, .m_CenterDiv h1{
     align-items: center;
     text-align: center;
 }
 
-.i_CenterDiv, .m_CenterDiv, p_CenterDiv {
+.i_CenterDiv, .m_CenterDiv, .p_CenterDiv {
     background-color: #f4f4f0;
     border: 2px solid #222;
 
@@ -159,7 +164,7 @@ body {
 
 }
 
-
+ /*m_ = mainmenu related*/
 
 .m_CenterDiv {
     display: grid;
@@ -200,7 +205,12 @@ body {
     justify-content: flex-end;
 
 }
+ /*epeli*/
 
+.p_CenterDiv {
+    height: 700px;
+    
+}
 
 .name_input {
     padding: 10px;
@@ -210,8 +220,8 @@ body {
     width: 500px;
 
 }
-
-.center-button {  
+ 
+.center-button {  /*button for index ("i") and mainmenu ("m") */
     background-color: #222;
     color: white;
     border: none;
