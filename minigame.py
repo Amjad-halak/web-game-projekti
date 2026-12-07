@@ -40,4 +40,4 @@ def tarkista_polku(reitti, kentta=None):
     if set(reitti) != kaikki_ruudut:
         return False, "Kaikkia ruutuja ei ole vielä kierretty."
 
-    return True, "Onnittelut! Löysit Hamiltonin polun."s
+    return True, "Onnittelut! Löysit Hamiltonin polun."
