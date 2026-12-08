@@ -75,8 +75,6 @@ def ShbShb():
             session['avatar'] = avatar
     return render_template('ShbShb.html', diff = diff)
 
-
-
 @app.route('/how_to', methods=['POST', 'GET'])
 def how_to():
     if request.method == 'POST':
@@ -140,10 +138,8 @@ def lisaa_pisteet():
 
     for pelaaja in data["players"]:
         if pelaaja["nickname"].lower() == nimi.lower():
-            # Lisätään pisteet kokonaispottiin
             pelaaja["total_score"] += saadut_pisteet
 
-            # Päivitetään pelikohtaiset tilastot
             if peli not in pelaaja["games"]:
                 pelaaja["games"][peli] = {"best_score": 0, "played": 0}
 
@@ -168,23 +164,47 @@ def hae_pistetaulukko():
     pelaajat.sort(key=lambda p: p["total_score"], reverse=True)
     return jsonify(pelaajat[:10])
 
-@app.route("/api/minigame/kentta", methods=["GET"])
-def hae_minigame_kentta():
-    kentta = minigame.luo_kentta()
+
+# ---------- Hamiltonian Path & Scoreboard ----------
+@app.route("/api/minigame/board", methods=["GET"])
+def get_minigame_board():
+    difficulty = request.args.get("difficulty", "easy")
+    board = minigame.create_board(difficulty)
     return jsonify({
-        "koko": kentta["koko"],
-        "alku": list(kentta["alku"]),
-        "esteet": [list(e) for e in kentta["esteet"]],
+        "size": board["size"],
+        "start": list(board["start"]),
+        "obstacles": [list(o) for o in board["obstacles"]],
+        "difficulty": board["difficulty"],
     })
 
-@app.route("/api/minigame/tarkista", methods=["POST"])
-def tarkista_minigame_reitti():
-    data = request.get_json() or {}
-    raaka_reitti = data.get("reitti", [])
-    reitti = [tuple(p) for p in raaka_reitti]
 
-    ok, viesti = minigame.tarkista_polku(reitti)
-    return jsonify({"ok": ok, "viesti": viesti})
+@app.route("/api/minigame/validate", methods=["POST"])
+def validate_minigame_path():
+    data = request.get_json() or {}
+    raw_path = data.get("path", [])
+    path = [tuple(p) for p in raw_path]
+    board = data.get("board")
+
+    ok, message = minigame.validate_path(path, board)
+    return jsonify({"ok": ok, "message": message})
+
+
+@app.route("/minigame", methods=["GET", "POST"])
+def minigame_page():
+    return render_template(
+        "minigame.html",
+        username=session.get("username", ""),
+        avatar=session.get("avatar", "apina1.jpg"),
+    )
+
+
+@app.route("/scoreboard", methods=["GET", "POST"])
+def scoreboard_page():
+    return render_template(
+        "scoreboard.html",
+        username=session.get("username", ""),
+        avatar=session.get("avatar", "apina1.jpg"),
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
