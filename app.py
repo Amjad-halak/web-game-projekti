@@ -124,7 +124,7 @@ def lisaa_pisteet():
     tiedot = request.get_json()
     nimi = tiedot.get("nickname", "").strip()
     peli = tiedot.get("game", "game1")
-    vaikeustaso = tiedot.get("diff", "easy").lower()
+    vaikeustaso = (tiedot.get("difficulty") or tiedot.get("diff") or "easy").lower()
     voitti = tiedot.get("won", False)
 
     saadut_pisteet = 0
