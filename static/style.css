@@ -43,7 +43,7 @@ body {
     display: block;
     max-width: 100%;
     max-height: 100px;
-    object-fit: contain;
+    object-fit: cover;
     
 }
 
@@ -78,7 +78,7 @@ body {
 .i_CenterDiv {
     width: 700px;
     height: 500px;
-    background-color: (--bg-card);
+    background-color: var(--bg-card);
 }
 
 .i_row1, .i_row2, .i_row3 {
@@ -133,7 +133,7 @@ body {
 } 
 
 .i_row4 input:checked + img { /*näyttää mikä on valittu */
-    border-color: blue;
+    border-color: var(--neon-pink);
 }
 
 .i_row4 img {
@@ -280,7 +280,7 @@ body {
 }
 /*alareuna ja sydämmet*/
 
-p_controls {
+.p_controls {
     display: grid;
     grid-template-columns: 60px 1fr 60px;
     align-items: center;
@@ -290,12 +290,16 @@ p_controls {
     margin-top: 20px;
 }
 
-p_button {
+.p_button {
     width: 60px;
-    
+    height: 60px;
+    border-radius: 50%;
+    background-color: red;
+    border: 4px solid black;
+    cursor: pointer;
 }
 
-#result {
+#p_result {
     background-color: #0D0E15;
     color: var(--neon-green);
     padding: 15px;
@@ -349,25 +353,10 @@ p_button {
 
 
 .player-box:hover {
-    box-shadow: 0 0 12px var(--neon-pink);
-}
-
-.player-box:hover {
-    box-shadow: 0 0 12px var(--neon-pink);
+    box-shadow: 0 0 12px var(--neon-green);
 }
 
 .player-avatar {
-    width: 40px;
-    height: 40px;
-    border: 1px solid #222;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 11px;
-    overflow: hidden;
-}
-
-.player-avatar img {
     width: 40px;
     height: 40px;
     border: 1px solid var(--neon-green);

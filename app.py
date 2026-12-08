@@ -25,21 +25,20 @@ def tallenna_pisteet(data):
 #etusivu ja nimen kysely sivu
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html") #renderöi etusivun
 
-#mainmenu kopioikaa tämä ja vaihtakaa menut johonkin toiseen jos haluatte linkittää uuden sivun
+
 @app.route('/menu', methods=['POST', 'GET'])
 def mainmenu():
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         avatar = request.form.get('avatar')
         if username:
-            session['username'] = username
+            session['username'] = username #session muistaa nimen sivujen vaihdon välillä
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
-    return render_template('mainmenu.html')
+    return render_template('mainmenu.html') 
 
-#games sivu
 @app.route('/games', methods=['POST', 'GET'])
 def games():
     if request.method == 'POST':
@@ -53,7 +52,7 @@ def games():
 
 @app.route('/epeli', methods=['POST', 'GET'])
 def epeli():
-    diff = request.args.get("diff", "Easy") #oletusarvo helppo ja hakee vaikeustason URL parametristä
+    diff = request.args.get("diff", "easy").capitalize #oletusarvo helppo ja hakee vaikeustason URL parametristä
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         avatar = request.form.get('avatar')
@@ -61,7 +60,23 @@ def epeli():
             session['username'] = username
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
-    return render_template('epeli.html', diff = diff)  #renderöi pelisivun ja välittää vaikeustason HTML pohjalle.
+    session["epeli_answer"] = generate_answer(diff) 
+
+    session["epeli_diff"] = diff
+    session["epeli_lives"] = 5
+    session["epeli_end"] = False
+
+
+
+    return render_template('epeli.html', diff = diff)  #välittää vaikeustason
+
+@app.route('/api/epeli/guess', methods=["POST"])
+def epeli_guess():
+    data = request.get_json() #vastaaan otetaan json data
+    guess = data.get("guess") 
+    answer = session.get("epeli_answer") #hakee oikean vastauksen
+    result = attempt(guess, answer)
+    return jsonify({"result": result})
 
 @app.route('/ShbShb', methods=['POST', 'GET'])
 def ShbShb():
@@ -74,8 +89,6 @@ def ShbShb():
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
     return render_template('ShbShb.html', diff = diff)
-
-
 
 @app.route('/how_to', methods=['POST', 'GET'])
 def how_to():

@@ -3,6 +3,21 @@
     {
       "nickname": "e",
       "avatar": "avatar1",
+      "total_score": 10,
+      "games": {
+        "game1": {
+          "best_score": 10,
+          "played": 1
+        },
+        "game2": {
+          "best_score": 0,
+          "played": 0
+        }
+      }
+    },
+    {
+      "nickname": "admin",
+      "avatar": "avatar1",
       "total_score": 0,
       "games": {
         "game1": {
@@ -16,7 +31,7 @@
       }
     },
     {
-      "nickname": "admin",
+      "nickname": "Elias",
       "avatar": "avatar1",
       "total_score": 0,
       "games": {
