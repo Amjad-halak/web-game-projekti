@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='games.css') }}">
+    <script src="{{ url_for('static', filename='games.js') }}" defer></script>
+    <title>Arcadia - Pelivalikko</title>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-left">
+            <a href="/menu" title="main page" id="back">← Back</a>
+        </div>
+
+        <div class="top-center">
+            <img src="{{ url_for('static', filename='img/Arcadia.png') }}" alt="Logo">
+        </div>  
+
+        <div class="top-right">
+            <a href="/menu" class="player-link">
+                <div class="player-box">
+                    <div class="player-avatar">
+                        <img src="{{ url_for('static', filename='img/' + session.get('avatar', 'apina1.jpg')) }}" alt="avatar">
+                    </div>
+                    <div class="player-info">
+                        <span id="player-name">{{ session.get('username', 'pelaaja') }}</span>
+                        <span id="player-score">0 pts</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="games">
+        <div class="game-card" data-game="game1">
+            <div class="game-logo" id="game_1_logo">....</div>
+            <h2 class="game-name" id="game_1_name">Shbshb El-Mama</h2>
+            <div class="difficulty-group">
+                <button class="diff-btn" data-diff="easy">EASY</button>
+                <button class="diff-btn active" data-diff="medium">MEDIUM</button>
+                <button class="diff-btn" data-diff="hard">HARD</button>
+            </div>
+            <button class="start-btn">START</button>
+        </div>
+
+        <div class="game-card" data-game="game2">
+            <div class="game-logo" id="game_2_logo">....</div>
+            <h2 class="game-name" id="game_2_name">Epeli</h2>
+            <div class="difficulty-group">
+                <button class="diff-btn" data-diff="easy">EASY</button>
+                <button class="diff-btn active" data-diff="medium">MEDIUM</button>
+                <button class="diff-btn" data-diff="hard">HARD</button>
+            </div>
+            <button class="start-btn">START</button>
+        </div>
+
+        <div class="game-card" data-game="game3">
+            <div class="game-logo" id="game_3_logo">....</div>
+            <h2 class="game-name" id="game_3_name">Minigame</h2>
+            <div class="difficulty-group">
+                <button class="diff-btn" data-diff="easy">EASY</button>
+                <button class="diff-btn active" data-diff="medium">MEDIUM</button>
+                <button class="diff-btn" data-diff="hard">HARD</button>
+            </div>
+            <button class="start-btn">START</button>
+        </div>
+    </main>
+</body>
+</html>
