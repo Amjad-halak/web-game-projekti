@@ -15,7 +15,6 @@
             border-radius: 16px;
             box-shadow: 0 0 24px rgba(255, 42, 133, 0.35);
         }
-
         .scoreboard-title {
             text-align: center;
             margin-top: 0;
@@ -24,44 +23,34 @@
             color: var(--neon-green, #39ff14);
             text-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
         }
-
         .score-table {
             width: 100%;
             border-collapse: collapse;
         }
-
-        .score-table th,
-        .score-table td {
+        .score-table th, .score-table td {
             padding: 0.85rem 1rem;
             text-align: left;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
         }
-
         .score-table th {
             color: var(--neon-pink, #ff2a85);
             font-size: 0.9rem;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
         }
-
         .score-table tr.current-player {
             background: rgba(57, 255, 20, 0.12);
-            box-shadow: inset 0 0 12px rgba(57, 255, 20, 0.25);
         }
-
         .rank-badge {
-            font-weight: 700;
+            font-weight: bold;
             color: var(--neon-green, #39ff14);
             width: 3rem;
         }
-
         .player-cell {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            font-weight: 600;
+            font-weight: bold;
         }
-
         .table-avatar {
             width: 36px;
             height: 36px;
@@ -69,16 +58,13 @@
             object-fit: cover;
             border: 1px solid var(--neon-pink, #ff2a85);
         }
-
         .points-cell {
-            font-weight: 700;
+            font-weight: bold;
             color: var(--neon-green, #39ff14);
         }
-
         .empty-state {
             text-align: center;
             padding: 2rem 1rem;
-            opacity: 0.85;
         }
     </style>
 </head>
@@ -87,11 +73,9 @@
         <div class="top-left">
             <a href="/menu" class="back-btn">&larr; Back</a>
         </div>
-
         <div class="top-center">
             <img src="{{ url_for('static', filename='img/Arcadia.png') }}" alt="Arcadia logo">
         </div>
-
         <div class="top-right">
             {% if username %}
             <div class="player-box">
@@ -111,7 +95,7 @@
         <section class="scoreboard-card">
             <h1 class="scoreboard-title">TOP 10 SCOREBOARD</h1>
 
-            <table class="score-table" aria-label="Top 10 scoreboard">
+            <table class="score-table">
                 <thead>
                     <tr>
                         <th>#</th>
@@ -134,70 +118,50 @@
 
         async function loadScoreboard() {
             const tbody = document.getElementById("leaderboard-body");
+            const response = await fetch("/api/leaderboard?limit=10");
+            const players = await response.json();
 
-            try {
-                const response = await fetch("/api/leaderboard?limit=10");
-                if (!response.ok) {
-                    throw new Error("Failed to fetch leaderboard data");
-                }
-
-                const players = await response.json();
-
-                if (!players || players.length === 0) {
-                    tbody.innerHTML = `
-                        <tr>
-                            <td colspan="4" class="empty-state">
-                                No scores saved yet. Play your first game!
-                            </td>
-                        </tr>`;
-                    return;
-                }
-
-                tbody.innerHTML = "";
-
-                players.forEach((player, index) => {
-                    const tr = document.createElement("tr");
-                    const isCurrent = currentUser && player.nickname.toLowerCase() === currentUser.toLowerCase();
-
-                    if (isCurrent) {
-                        tr.classList.add("current-player");
-                    }
-
-                    const avatarFile = player.avatar || "apina1.jpg";
-                    let gamesPlayed = 0;
-
-                    if (player.games) {
-                        Object.values(player.games).forEach((g) => {
-                            gamesPlayed += g.played || 0;
-                        });
-                    }
-
-                    tr.innerHTML = `
-                        <td class="rank-badge">${index + 1}.</td>
-                        <td>
-                            <div class="player-cell">
-                                <img class="table-avatar" src="/static/img/${avatarFile}" alt="${player.nickname}">
-                                <span>${player.nickname}${isCurrent ? " (You)" : ""}</span>
-                            </div>
-                        </td>
-                        <td>${gamesPlayed}</td>
-                        <td class="points-cell">${player.total_score} pts</td>
-                    `;
-
-                    tbody.appendChild(tr);
-                });
-            } catch (error) {
-                console.error("Scoreboard error:", error);
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="4" class="empty-state">
-                            Could not load scores right now.
-                        </td>
-                    </tr>`;
+            if (players.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No scores saved yet.</td></tr>';
+                return;
             }
+
+            tbody.innerHTML = "";
+
+            players.forEach((player, index) => {
+                const tr = document.createElement("tr");
+                const isCurrent = currentUser && player.nickname.toLowerCase() === currentUser.toLowerCase();
+
+                if (isCurrent) {
+                    tr.classList.add("current-player");
+                }
+
+                let gamesPlayed = 0;
+                if (player.games) {
+                    for (const game of Object.values(player.games)) {
+                        gamesPlayed += game.played || 0;
+                    }
+                }
+
+                const avatarFile = player.avatar || "apina1.jpg";
+
+                tr.innerHTML = `
+                    <td class="rank-badge">${index + 1}.</td>
+                    <td>
+                        <div class="player-cell">
+                            <img class="table-avatar" src="/static/img/${avatarFile}" alt="${player.nickname}">
+                            <span>${player.nickname}${isCurrent ? " (You)" : ""}</span>
+                        </div>
+                    </td>
+                    <td>${gamesPlayed}</td>
+                    <td class="points-cell">${player.total_score} pts</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
         }
 
-        document.addEventListener("DOMContentLoaded", loadScoreboard);
+        loadScoreboard();
     </script>
 </body>
 </html>

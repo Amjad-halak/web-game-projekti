@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arcadia – Hamiltonian Path</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <style>
+        .game-box {
+            max-width: 520px;
+            margin: 1.5rem auto;
+            padding: 1.75rem;
+            text-align: center;
+            background: rgba(15, 18, 35, 0.92);
+            border: 2px solid var(--neon-pink, #ff2a85);
+            border-radius: 16px;
+        }
+        .mode-row {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .mode-btn {
+            background: #14182e !important;
+            color: #fff !important;
+        }
+        .mode-btn.active {
+            border-color: var(--neon-green, #39ff14) !important;
+            color: var(--neon-green, #39ff14) !important;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.4);
+        }
+        .timer-bar {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #00e5ff;
+            margin-bottom: 0.75rem;
+        }
+        .timer-bar.low {
+            color: #ff2a85;
+        }
+        .grid {
+            display: grid;
+            gap: 10px;
+            justify-content: center;
+            margin: 1.25rem auto;
+        }
+        .cell {
+            width: 78px;
+            height: 78px;
+            border-radius: 12px;
+            border: 2px solid var(--neon-pink, #ff2a85) !important;
+            background: #14182e !important;
+            color: #fff !important;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .cell:hover:not(:disabled) { transform: scale(1.04); }
+        .cell.start-tile {
+            border-color: #00e5ff !important;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+        }
+        .cell.obstacle {
+            background: #2a1020 !important;
+            border-color: #555 !important;
+            color: #888 !important;
+            cursor: not-allowed;
+        }
+        .cell.visited {
+            background: rgba(57, 255, 20, 0.25) !important;
+            border-color: var(--neon-green, #39ff14) !important;
+            color: var(--neon-green, #39ff14) !important;
+        }
+        .btn-row { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+        #status-msg { margin-top: 1rem; min-height: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-left"><a href="/games" class="back-btn">&larr; Back</a></div>
+        <div class="top-center"><img src="{{ url_for('static', filename='img/Arcadia.png') }}" alt="Arcadia"></div>
+        <div class="top-right"></div>
+    </header>
+
+    <main class="game-box">
+        <h1 style="color: var(--neon-green, #39ff14); margin-top: 0;">HAMILTONIAN PATH</h1>
+        <p>Begin at <strong>START</strong> and step through every open tile once.</p>
+
+        <div class="mode-row">
+            <button id="btn-easy" class="back-btn mode-btn" onclick="newBoard('easy')">EASY (3×3)</button>
+            <button id="btn-hard" class="back-btn mode-btn" onclick="newBoard('hard')">HARD (4×4)</button>
+        </div>
+
+        <div class="timer-bar" id="timer-display">Time left: 30s</div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="btn-row">
+            <button class="back-btn" onclick="resetPath()">Clear / Retry Board</button>
+            <button class="back-btn" onclick="newBoard(difficulty)">New Random Board</button>
+        </div>
+        <p id="status-msg"></p>
+    </main>
+
+    <script>
+        const username = {{ username | tojson }};
+        const urlParams = new URLSearchParams(window.location.search);
+        let difficulty = urlParams.get("difficulty") === "hard" ? "hard" : "easy";
+        let board = null;
+        let path = [];
+        let roundOver = false;
+        let timeLeft = 30;
+        let timerId = null;
+
+        function startTimer() {
+            clearInterval(timerId);
+            timeLeft = difficulty === "hard" ? 45 : 30;
+            updateTimerText();
+
+            timerId = setInterval(() => {
+                if (roundOver) {
+                    clearInterval(timerId);
+                    return;
+                }
+                timeLeft--;
+                updateTimerText();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    roundOver = true;
+                    const msg = document.getElementById("status-msg");
+                    msg.textContent = "GAME OVER! Time ran out.";
+                    msg.style.color = "#ff2a85";
+                    renderGrid();
+                }
+            }, 1000);
+        }
+
+        function updateTimerText() {
+            const el = document.getElementById("timer-display");
+            el.textContent = `Time left: ${timeLeft}s`;
+            el.classList.toggle("low", timeLeft <= 7);
+        }
+
+        async function newBoard(mode) {
+            difficulty = mode || difficulty;
+            document.getElementById("btn-easy").classList.toggle("active", difficulty === "easy");
+            document.getElementById("btn-hard").classList.toggle("active", difficulty === "hard");
+
+            const res = await fetch(`/api/minigame/board?difficulty=${difficulty}`);
+            board = await res.json();
+            path = [];
+            roundOver = false;
+            document.getElementById("status-msg").textContent = "";
+            renderGrid();
+            startTimer();
+        }
+
+        function resetPath() {
+            path = [];
+            roundOver = false;
+            document.getElementById("status-msg").textContent = "";
+            renderGrid();
+            startTimer();
+        }
+
+        function renderGrid() {
+            if (!board) return;
+            const grid = document.getElementById("grid");
+            grid.style.gridTemplateColumns = `repeat(${board.size}, 78px)`;
+            grid.innerHTML = "";
+
+            const openTileCount = board.size * board.size - board.obstacles.length;
+
+            for (let r = 0; r < board.size; r++) {
+                for (let c = 0; c < board.size; c++) {
+                    const btn = document.createElement("button");
+                    btn.className = "cell";
+
+                    const isObstacle = board.obstacles.some(o => o[0] === r && o[1] === c);
+                    const isStart = board.start[0] === r && board.start[1] === c;
+                    const stepIndex = path.findIndex(p => p[0] === r && p[1] === c);
+
+                    if (isObstacle) {
+                        btn.classList.add("obstacle");
+                        btn.textContent = "X";
+                        btn.disabled = true;
+                    } else {
+                        if (roundOver) btn.disabled = true;
+                        if (isStart) btn.classList.add("start-tile");
+
+                        if (stepIndex !== -1) {
+                            btn.classList.add("visited");
+                            btn.textContent = stepIndex + 1;
+                        } else {
+                            btn.textContent = isStart ? "START" : "";
+                        }
+
+                        btn.onclick = () => {
+                            if (roundOver) return;
+
+                            if (path.length > 0 && path[path.length - 1][0] === r && path[path.length - 1][1] === c) {
+                                path.pop();
+                                renderGrid();
+                                return;
+                            }
+
+                            path.push([r, c]);
+                            renderGrid();
+
+                            if (path.length === openTileCount) {
+                                checkPath();
+                            }
+                        };
+                    }
+                    grid.appendChild(btn);
+                }
+            }
+        }
+
+        async function checkPath() {
+            const res = await fetch("/api/minigame/validate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ path: path, board: board })
+            });
+            const data = await res.json();
+            const msg = document.getElementById("status-msg");
+
+            roundOver = true;
+            clearInterval(timerId);
+            renderGrid();
+
+            if (data.ok) {
+                msg.textContent = data.message;
+                msg.style.color = "#39ff14";
+
+                if (username) {
+                    await fetch("/api/score", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ nickname: username, game: "minigame", difficulty: difficulty, won: true })
+                    });
+                }
+                setTimeout(() => newBoard(difficulty), 1500);
+            } else {
+                msg.textContent = `GAME OVER! ${data.message}`;
+                msg.style.color = "#ff2a85";
+            }
+        }
+
+        newBoard(difficulty);
+    </script>
+</body>
+</html>
