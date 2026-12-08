@@ -5,13 +5,13 @@
   --neon-pink: #FF10F0;
   --text-light: #F8F9FA;
 }
-
+    
 body {
     margin: 0;
-    background: linear-gradient(to bottom, #152331, #000000); /*vaihtoehtoinen väri*/
-    background: white;
-    color: #111;
     font-family: sans-serif;
+    /*background: linear-gradient(to bottom, #152331, #000000); vaihtoehtoinen väri*/
+    background-color: var(--bg-dark);
+    color: var(--text-light);
 }
  
 .parent {
@@ -25,19 +25,18 @@ body {
     
 .top-bar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
     grid-column: 1 / -1;
     align-items: center;
 
-    box-sizing: border-box;
-    overflow: hidden;
-    background-color: #000000;
-    background-color: white;
-    
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    padding: 15px 30px;
+    background-color: var(--bg-dark);
+    border-bottom: 2px solid var(--neon-pink);
+    box-shadow: 0 2px 15px rgba(255, 16, 240, 0.4);
     height: 120px;
-    padding: 0 20px;
-    border-bottom: 2px solid rgb(240, 6, 170);
-    
+    overflow: hidden;    
+
 }
 
 .top-bar img {
@@ -79,7 +78,7 @@ body {
 .i_CenterDiv {
     width: 700px;
     height: 500px;
-   
+    background-color: (--bg-card);
 }
 
 .i_row1, .i_row2, .i_row3 {
@@ -149,8 +148,11 @@ body {
 }
 
 .i_CenterDiv, .m_CenterDiv, .p_CenterDiv {
-    background-color: #f4f4f0;
-    border: 2px solid #222;
+    background-color: var(--bg-card);
+    border: 2px solid var(--neon-green);
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.25);
+    transition: box-shadow 0.2s, transform 0.2s;
+    color: var(--text-light);
 
     border-radius: 8px;
     width: 700px;
@@ -220,7 +222,7 @@ body {
     background-color: #181A27;
     border: 4px solid black;
     padding: 20px;
-    color: white;
+    color: var(--text-light);
 }
 
 .p_screen {
@@ -238,6 +240,8 @@ body {
     gap: 20px;
 }
 
+
+
 #numbers{
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 48px)); /*enimmäis ja vähimmäiskoko numero vaihtoehdoille*/
@@ -247,7 +251,7 @@ body {
 
 }
 
-#numbers[data-difficulty="Easy"] { 
+#numbers[data-diff="Easy"] { 
     grid-template-columns: repeat(5, minmax(0, 48px));
 }
 
@@ -269,6 +273,35 @@ body {
     opacity: 0.3;
     cursor: default;
 }
+
+#hearts {
+    color: red;
+    font-size: 28px;
+}
+/*alareuna ja sydämmet*/
+
+p_controls {
+    display: grid;
+    grid-template-columns: 60px 1fr 60px;
+    align-items: center;
+
+    width: 100%;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+p_button {
+    width: 60px;
+    
+}
+
+#result {
+    background-color: #0D0E15;
+    color: var(--neon-green);
+    padding: 15px;
+    text-align: center;
+}
+
 
 .name_input {
     padding: 10px;
@@ -303,14 +336,24 @@ body {
 }
 
 .player-box {
-    border: 2px solid #222;
-    background-color: white;
+    border: 2px solid var(--neon-pink);
+    background-color: var(--bg-card);
+    color: var(--text-light);
     padding: 6px 12px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 10px;
-    transition: background-color 0.2s;
+    transition: box-shadow 0.2s;
+}
+
+
+.player-box:hover {
+    box-shadow: 0 0 12px var(--neon-pink);
+}
+
+.player-box:hover {
+    box-shadow: 0 0 12px var(--neon-pink);
 }
 
 .player-avatar {
@@ -325,10 +368,21 @@ body {
 }
 
 .player-avatar img {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--neon-green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    overflow: hidden;
+}
+
+.player-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    transform: none; 
 }
 
 .player-info {
@@ -336,3 +390,18 @@ body {
     flex-direction: column;
     font-size: 13px;
 }
+
+#back {
+    border: 2px solid var(--neon-green);
+    padding: 6px 14px;
+    border-radius: 25px;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+#back:hover {
+    background-color: var(--neon-green);
+    color: var(--bg-dark);
+    box-shadow: 0 0 12px var(--neon-green);
+}
+
+#player-score { color: var(--neon-green); }

@@ -1,25 +1,25 @@
 const numbers = document.getElementById("numbers");
 
 //Luetaan vaikeustaso suoraan elementin datasta
-const difficulty = numbers.dataset.difficulty;
+const diff = numbers.dataset.diff;
 
 let max; //vaihtoehtojen määrä
 
-if (difficulty === "Easy") {
+if (diff === "Easy") {
     max = 10;
 }
 
-else if (difficulty === "Medium") {
+else if (diffy === "Medium") {
     max = 50;
 }
 
-else if (difficulty === "Hard") {
+else if (diff === "Hard") {
     max = 100;
 }
 
 for (let i = 1; i <= max; i++) {
     const button = document.createElement("button")
-    button.textContent = i; //numero joka vastaa vaihtoehtoa
+    button.textContent = i; 
     numbers.appendChild(button)
 }
 

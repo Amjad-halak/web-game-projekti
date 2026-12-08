@@ -12,4 +12,7 @@ Peli 3: (pistäkää pelinne tähän)
 
 ### tekemistä
 
-1. 
+1. Pelit itsesään
+2. värien hieno säätöä
+3. etusivulle 
+4. Piirrä hatut apinoille? 

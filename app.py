@@ -27,7 +27,7 @@ def tallenna_pisteet(data):
 def index():
     return render_template("index.html")
 
-#mainmenu
+#mainmenu kopioikaa tämä ja vaihtakaa menut johonkin toiseen jos haluatte linkittää uuden sivun
 @app.route('/menu', methods=['POST', 'GET'])
 def mainmenu():
     if request.method == 'POST':
@@ -38,6 +38,55 @@ def mainmenu():
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
     return render_template('mainmenu.html')
+
+#games sivu
+@app.route('/games', methods=['POST', 'GET'])
+def games():
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        avatar = request.form.get('avatar')
+        if username:
+            session['username'] = username
+        if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
+            session['avatar'] = avatar
+    return render_template('games.html')
+
+@app.route('/epeli', methods=['POST', 'GET'])
+def epeli():
+    diff = request.args.get("diff", "Easy") #oletusarvo helppo ja hakee vaikeustason URL parametristä
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        avatar = request.form.get('avatar')
+        if username:
+            session['username'] = username
+        if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
+            session['avatar'] = avatar
+    return render_template('epeli.html', diff = diff)  #renderöi pelisivun ja välittää vaikeustason HTML pohjalle.
+
+@app.route('/ShbShb', methods=['POST', 'GET'])
+def ShbShb():
+    diff = request.args.get("diff", "Easy")
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        avatar = request.form.get('avatar')
+        if username:
+            session['username'] = username
+        if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
+            session['avatar'] = avatar
+    return render_template('ShbShb.html', diff = diff)
+
+
+
+@app.route('/how_to', methods=['POST', 'GET'])
+def how_to():
+    if request.method == 'POST':
+        username = request.form.get('username', '').strip()
+        avatar = request.form.get('avatar')
+        if username:
+            session['username'] = username
+        if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
+            session['avatar'] = avatar
+    return render_template('how_to.html')
 
 @app.route("/api/player", methods=["POST"])
 def aseta_pelaaja():
@@ -75,7 +124,7 @@ def lisaa_pisteet():
     tiedot = request.get_json()
     nimi = tiedot.get("nickname", "").strip()
     peli = tiedot.get("game", "game1")
-    vaikeustaso = tiedot.get("difficulty", "easy").lower()
+    vaikeustaso = tiedot.get("diff", "easy").lower()
     voitti = tiedot.get("won", False)
 
     saadut_pisteet = 0
@@ -127,13 +176,6 @@ def hae_minigame_kentta():
         "alku": list(kentta["alku"]),
         "esteet": [list(e) for e in kentta["esteet"]],
     })
-
-@app.route('/epeli')
-def epeli():
-    difficulty = request.args.get("difficulty", "Easy") #oletusarvo helppo ja hakee vaikeustason URL parametristä
-
-    return render_template('epeli.html', difficulty = difficulty) #renderöi pelisivun ja välittää vaikeustason HTML pohjalle. 
-
 
 @app.route("/api/minigame/tarkista", methods=["POST"])
 def tarkista_minigame_reitti():

@@ -1,0 +1,34 @@
+{
+  "players": [
+    {
+      "nickname": "e",
+      "avatar": "avatar1",
+      "total_score": 0,
+      "games": {
+        "game1": {
+          "best_score": 0,
+          "played": 0
+        },
+        "game2": {
+          "best_score": 0,
+          "played": 0
+        }
+      }
+    },
+    {
+      "nickname": "admin",
+      "avatar": "avatar1",
+      "total_score": 0,
+      "games": {
+        "game1": {
+          "best_score": 0,
+          "played": 0
+        },
+        "game2": {
+          "best_score": 0,
+          "played": 0
+        }
+      }
+    }
+  ]
+}
