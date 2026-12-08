@@ -11,16 +11,18 @@
 <body>
 <div class="parent">
     <header class="top-bar">
-        <div class="top-left"></div>
+        <div class="top-left">
+            <a href="/games" title="games" id="back">← Back</a>
+        </div>
 
         <div class="top-center">
         <img src="{{url_for('static', filename='img/Arcadia.png')}}" alt="logo" />
         </div>
 
         <div class="top-right">
-            <a href="mainmenu.html" class="player-link">
+            <a href="/menu" class="player-link"></a>
             <div class="player-box">
-                <div class="player-avatar"> <!-- pelaajan  kuva-->
+                <div class="player-avatar"> 
                     <img src="{{ url_for ('static', filename='img/'+ session.get('avatar', 'apina.jpg'))}}" alt="player-avatar">
                 </div>
 
@@ -33,16 +35,29 @@
     </header>
 
     <div class="p_CenterDiv">
-        <div class="arvaus">
-            <form>
-                <input type="text" name="arvaus" id="arvaus_paikka" placeholder="Kirjoita veikkauksesi tähän">
-                <label>
-                <input type="submit" name="arvaus" id="arvaus_nappi">
-                </label>
-            </form>    
-        </div>     
+        <h2>Epeli</h2>
+        <div class="p_screen"> <!--pelinäyttö-->
+            <div id="hearts">♥ ♥ ♥ ♥ ♥</div> <!--elämät-->
+            <div id="numbers" data-diff="{{ diff }}"></div>
+        </div>
+        <div class="p_controls">   
+            <button class="p_button"></button>
+
+            <p id="p_result">Arvaa numero!</p>
+
+            <button class="p_button"></button>
+        </div>  
     </div>
 </div>
     
 </body>
 </html>
+
+            <!--<div class="arvaus">
+                <form>
+                    <input type="text" name="arvaus" id="arvaus_paikka" placeholder="Kirjoita veikkauksesi tähän">
+                    <label>
+                    <input type="submit" name="arvaus" id="arvaus_nappi">
+                    </label>
+                </form> 
+            </div>-->   
