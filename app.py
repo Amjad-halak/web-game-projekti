@@ -163,7 +163,13 @@ def tarkista_minigame_reitti():
 
     ok, viesti = minigame.tarkista_polku(reitti)
     return jsonify({"ok": ok, "viesti": viesti})
-
+@app.route("/scoreboard", methods=["GET", "POST"])
+def scoreboard_page():
+    return render_template(
+        "scoreboard.html",
+        username=session.get("username", ""),
+        avatar=session.get("avatar", "apina1.jpg")
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)
