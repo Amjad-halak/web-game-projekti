@@ -9,7 +9,7 @@ if (diff === "Easy") {
     max = 10;
 }
 
-else if (diffy === "Medium") {
+else if (diff === "Medium") {
     max = 50;
 }
 
