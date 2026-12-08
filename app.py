@@ -8,6 +8,7 @@ TIEDOSTO = "data/scores.json"
 
 app.secret_key = "ripuli"
 
+
 def lue_pisteet():
     if not os.path.exists(TIEDOSTO):
         return {"players": []}
@@ -21,12 +22,14 @@ def tallenna_pisteet(data):
     with open(TIEDOSTO, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-#etusivu ja nimen kysely sivu
+
+# etusivu ja nimen kysely sivu
 @app.route("/")
 def index():
     return render_template("index.html")
 
-#mainmenu
+
+# mainmenu
 @app.route('/menu', methods=['POST', 'GET'])
 def mainmenu():
     if request.method == 'POST':
@@ -37,6 +40,24 @@ def mainmenu():
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
     return render_template('mainmenu.html')
+
+
+# ---------- Amjad ----------
+@app.route("/games", methods=["GET", "POST"])
+def games_page():
+    return render_template("games.html")
+
+
+@app.route("/how_to", methods=["GET", "POST"])
+@app.route("/how to play", methods=["GET", "POST"])
+def ohjeet_page():
+    return render_template("how_to.html")
+
+
+@app.route("/ShbShb")
+def amjad_game_page():
+    return render_template("ShbShb.html")
+
 
 @app.route("/api/player", methods=["POST"])
 def aseta_pelaaja():
@@ -118,6 +139,7 @@ def hae_pistetaulukko():
     pelaajat.sort(key=lambda p: p["total_score"], reverse=True)
     return jsonify(pelaajat[:10])
 
+
 @app.route("/api/minigame/kentta", methods=["GET"])
 def hae_minigame_kentta():
     kentta = minigame.luo_kentta()
@@ -126,6 +148,7 @@ def hae_minigame_kentta():
         "alku": list(kentta["alku"]),
         "esteet": [list(e) for e in kentta["esteet"]],
     })
+
 
 @app.route('/epeli')
 def epeli():
@@ -140,6 +163,7 @@ def tarkista_minigame_reitti():
 
     ok, viesti = minigame.tarkista_polku(reitti)
     return jsonify({"ok": ok, "viesti": viesti})
+
 
 if __name__ == "__main__":
     app.run(debug=True)
