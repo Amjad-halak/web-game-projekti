@@ -1,26 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Arcadia</title>
     <script src=" {{url_for('static', filename='epeli.js')}}" defer></script>
-    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}"  />
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 </head>
 
 <body>
+
     <div class="parent">
         <header class="top-bar">
-            <div class="top-left">vasen</div>
+            <div class="top-left">
+                <a href="/" title="index" id="back">← Back</a>
+            </div>
 
             <div class="top-center">
                 <img src="{{url_for('static', filename='img/Arcadia.png')}}" alt="logo" />
             </div>
 
             <div class="top-right">
-                <a href="mainmenu.html" class="player-link">
-
+                <label>
+                <a href="/menu" class="player-link"></a>
+                </label>    
             <div class="player-box"> <!--Pelaajan kuva-->
                 <div class="player-avatar">
                     <img src="{{ url_for ('static', filename='img/'+ session.get('avatar', 'apina.jpg'))}}" alt="player-avatar">
@@ -39,7 +43,7 @@
                 
             <div class="m_row1">Kuva tähän peleistä poikki viivalla?</div>
 
-            <div class="m_row2">
+            <div class="m_row2"> <!--Games button-->
                 <form class="name_form" action="/games" method="post">
                     <input  type="submit"
                             value="Games" 
@@ -47,7 +51,8 @@
                 </form>
             </div>
 
-            <div class="m_row3"> 
+            <div class="m_row3"> <!--How to play button-->
+
                 <form class="name_form" action="/how_to" method="post">
                     <input  type="submit"
                             value="How to play" 
@@ -55,7 +60,7 @@
                 </form>
             </div>
             
-            <div class="m_row4">
+            <div class="m_row4"> <!--Scoreboard button-->
                 
                 <form class="name_form" action="/scoreboard" method="post">
                     <input type="submit" value="Scoreboard" class="center-button"> 
