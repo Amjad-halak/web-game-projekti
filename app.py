@@ -130,7 +130,9 @@ def hae_minigame_kentta():
 
 @app.route('/epeli')
 def epeli():
-    return render_template('epeli.html')
+    difficulty = request.args.get("difficulty", "Easy") #oletusarvo helppo ja hakee vaikeustason URL parametristä
+
+    return render_template('epeli.html', difficulty = difficulty) #renderöi pelisivun ja välittää vaikeustason HTML pohjalle. 
 
 
 @app.route("/api/minigame/tarkista", methods=["POST"])

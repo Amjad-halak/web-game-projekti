@@ -6,9 +6,9 @@
   --text-light: #F8F9FA;
 }
 
-.body {
+body {
     margin: 0;
-    background: linear-gradient(to bottom, #152331, #000000);
+    background: linear-gradient(to bottom, #152331, #000000); /*vaihtoehtoinen väri*/
     background: white;
     color: #111;
     font-family: sans-serif;
@@ -75,7 +75,7 @@
     justify-content: flex-end;
     
 }
-  /*i_ = index related*/
+  /*"i_" = index frontpage related*/
 .i_CenterDiv {
     width: 700px;
     height: 500px;
@@ -164,13 +164,11 @@
 
 }
 
- /*m_ = mainmenu related*/
-
+ /*"m_" = mainmenu related*/
 .m_CenterDiv {
     display: grid;
     grid-template-rows: 46% repeat(3, 1fr);
     height: 500px;
-  
 }
 
 .m_row1, .m_row2, .m_row3, .m_row4 {
@@ -205,11 +203,71 @@
     justify-content: flex-end;
 
 }
- /*epeli*/
+
+ /*"p_" epeli game related */
 
 .p_CenterDiv {
-    height: 700px;
-    
+    width: 900px;
+    max-width: 95%;
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    grid-column: 1 / -1;
+
+    background-color: #181A27;
+    border: 4px solid black;
+    padding: 20px;
+    color: white;
+}
+
+.p_screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #0D0E15;
+
+    border: 5px solid black;
+    border-radius: 8px;
+    padding: 20px;
+    gap: 20px;
+}
+
+#numbers{
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 48px)); /*enimmäis ja vähimmäiskoko numero vaihtoehdoille*/
+    justify-content: center;
+    width: 100%;
+    gap: 5px;
+
+}
+
+#numbers[data-difficulty="Easy"] { 
+    grid-template-columns: repeat(5, minmax(0, 48px));
+}
+
+#numbers button {
+    aspect-ratio: 1 / 1;
+    background-color: #181A27;
+    border: 1px solid var(--neon-green);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#numbers button:hover {
+    background-color: var(--neon-green);
+    color: black;
+}
+
+#numbers button:disabled {
+    opacity: 0.3;
+    cursor: default;
 }
 
 .name_input {
@@ -218,7 +276,6 @@
     border: 1px solid #222;
     border-radius: 25px;
     width: 500px;
-
 }
  
 .center-button {  /*button for index ("i") and mainmenu ("m") */

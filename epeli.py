@@ -10,8 +10,8 @@ def generate_answer(difficulty):
 
 def attempt(guess, answer):
     if guess == answer:
-        print("Correct guess")
+        return("Correct guess")
     elif guess < answer:
-        print("Wrong. Too low!")
+        return("Wrong. Too low!")
     elif guess > answer:
-        print("Wrong. Too high!")
+        return("Wrong. Too high!")

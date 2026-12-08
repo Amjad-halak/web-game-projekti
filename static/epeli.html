@@ -20,7 +20,7 @@
         <div class="top-right">
             <a href="/menu" class="player-link"></a>
             <div class="player-box">
-                <div class="player-avatar"> <!--pelaajan  kuva-->
+                <div class="player-avatar"> 
                     <img src="{{ url_for ('static', filename='img/'+ session.get('avatar', 'apina.jpg'))}}" alt="player-avatar">
                 </div>
 
@@ -33,9 +33,18 @@
     </header>
 
     <div class="p_CenterDiv">
-        <div class="p_screen">
+        <h2>Epeli</h2>
+        <div class="p_screen"> <!--pelinäyttö-->
+            <div id="hearts">♥ ♥ ♥ ♥ ♥</div> <!--elämät-->
+            <div id="numbers" data-difficulty="{{ difficulty }}"></div>
         </div>
-        <p     
+        <div class="p_controls">   
+            <button class="p_button"></button>
+
+            <p id="p_result">Arvaa numero!</p>
+
+            <button class="p_button"></button>
+        </div>  
     </div>
 </div>
     
