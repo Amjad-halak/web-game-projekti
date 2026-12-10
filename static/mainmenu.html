@@ -42,7 +42,10 @@
         
         <div class="m_CenterDiv">
                 
-            <div class="m_row1">Kuva tähän peleistä poikki viivalla?</div>
+            <div class="m_row1">
+                <h2>Päivää, niin kutsuttu {{ session.get('username') }}!</h2>
+                <p>Jos se on oikea nimesi...</p>
+            </div>
 
             <div class="m_row2"> <!--Games button-->
                 <form class="name_form" action="/games" method="post">

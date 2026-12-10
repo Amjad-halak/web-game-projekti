@@ -95,3 +95,9 @@ body {
 }
 
 #player-score { color: var(--neon-green); }
+
+#epelikuva {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

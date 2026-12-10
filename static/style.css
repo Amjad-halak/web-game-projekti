@@ -182,6 +182,7 @@ body {
 
 .m_row1 {
     grid-area: 1 / 1 / 2 / 2;
+    flex-direction: column;
 }
 
 .m_row2 {
