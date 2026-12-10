@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcadia – Scoreboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <style>
+        .scoreboard-card {
+            max-width: 820px;
+            margin: 2rem auto;
+            padding: 1.75rem 2rem;
+            background: rgba(15, 18, 35, 0.88);
+            border: 2px solid var(--neon-pink, #ff2a85);
+            border-radius: 16px;
+            box-shadow: 0 0 24px rgba(255, 42, 133, 0.35);
+        }
+        .scoreboard-title {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.08em;
+            color: var(--neon-green, #39ff14);
+            text-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
+        }
+        .score-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .score-table th, .score-table td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .score-table th {
+            color: var(--neon-pink, #ff2a85);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        .score-table tr.current-player {
+            background: rgba(57, 255, 20, 0.12);
+        }
+        .rank-badge {
+            font-weight: bold;
+            color: var(--neon-green, #39ff14);
+            width: 3rem;
+        }
+        .player-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: bold;
+        }
+        .table-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--neon-pink, #ff2a85);
+        }
+        .points-cell {
+            font-weight: bold;
+            color: var(--neon-green, #39ff14);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-left">
+            <a href="/menu" class="back-btn">&larr; Back</a>
+        </div>
+        <div class="top-center">
+            <img src="{{ url_for('static', filename='img/Arcadia.png') }}" alt="Arcadia logo">
+        </div>
+        <div class="top-right">
+            {% if username %}
+            <div class="player-box">
+                <div class="player-avatar">
+                    <img src="{{ url_for('static', filename='img/' + avatar) }}" alt="Player avatar">
+                </div>
+                <div class="player-info">
+                    <span id="player-name">{{ username }}</span>
+                    <span id="player-score">Active Player</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="scoreboard-card">
+            <h1 class="scoreboard-title">TOP 10 SCOREBOARD</h1>
+
+            <table class="score-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>Games Played</th>
+                        <th>Total Score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <tr>
+                        <td colspan="4" class="empty-state">Loading scores...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const currentUser = {{ username | tojson }};
+
+        async function loadScoreboard() {
+            const tbody = document.getElementById("leaderboard-body");
+            const response = await fetch("/api/leaderboard?limit=10");
+            const players = await response.json();
+
+            if (players.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No scores saved yet.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = "";
+
+            players.forEach((player, index) => {
+                const tr = document.createElement("tr");
+                const isCurrent = currentUser && player.nickname.toLowerCase() === currentUser.toLowerCase();
+
+                if (isCurrent) {
+                    tr.classList.add("current-player");
+                }
+
+                let gamesPlayed = 0;
+                if (player.games) {
+                    for (const game of Object.values(player.games)) {
+                        gamesPlayed += game.played || 0;
+                    }
+                }
+
+                const avatarFile = player.avatar || "apina1.jpg";
+
+                tr.innerHTML = `
+                    <td class="rank-badge">${index + 1}.</td>
+                    <td>
+                        <div class="player-cell">
+                            <img class="table-avatar" src="/static/img/${avatarFile}" alt="${player.nickname}">
+                            <span>${player.nickname}${isCurrent ? " (You)" : ""}</span>
+                        </div>
+                    </td>
+                    <td>${gamesPlayed}</td>
+                    <td class="points-cell">${player.total_score} pts</td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        loadScoreboard();
+    </script>
+</body>
+</html>
