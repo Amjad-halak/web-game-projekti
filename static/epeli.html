@@ -28,7 +28,7 @@
 
                 <div class="player-info"> <!--Pelaajan tiedot-->
                     <span id="player-name">{{session.get('username') }}</span>
-                    <span id="player-score">0 pts</span>
+                    <span id="player-score">{{ total_score }} pts</span>
                 </div>    
             </div>
         </div>
@@ -39,6 +39,10 @@
         <div class="p_screen"> <!--pelinäyttö-->
             <div id="hearts">♥ ♥ ♥ ♥ ♥</div> <!--elämät-->
             <div id="numbers" data-diff="{{ diff }}"></div>
+            <div class="p_range">
+                <div id="p_range_fill"></div>
+            </div>
+            <p id="p_range_text"></p>
         </div>
         <div class="p_controls">   
             <button class="p_button"></button>
@@ -46,6 +50,14 @@
             <p id="p_result">Arvaa numero!</p>
 
             <button class="p_button"></button>
+        </div>
+        <div id="overlay" class="hidden">
+            <div class="overlay-card">
+                <h2 id="overlay-title"></h2>
+                <p id="overlay-text"></p>
+                <button id="again-btn">PLAY AGAIN</button>
+                <a href="/games" class="back-link">BACK TO GAMES</a>
+            </div>
         </div>  
     </div>
 </div>

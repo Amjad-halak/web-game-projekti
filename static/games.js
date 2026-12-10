@@ -50,6 +50,15 @@ function setupStartButtons() {
             localStorage.setItem("selectedGame", game);
             localStorage.setItem("selectedDifficulty", difficulty);
             window.location.href = gameRoutes[game];
+
+            /*välittää vain epelin vaikeusasteen URL parametrinä  */
+            if (game === "game2") {
+                window.location.href = `${gameRoutes[game]}?diff=${difficulty}`;
+            } else {
+                window.location.href = gameRoutes[game];
+            }
+
+
         });
     }
 }

@@ -5,6 +5,7 @@
     <title>Arcadia</title>
     <script src=" {{url_for('static', filename='epeli.js')}}" defer></script>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}" />
+    <script src="{{url_for('static', filename='mainmenu.js')}}" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 </head>
@@ -32,7 +33,7 @@
 
                 <div class="player-info"> <!--Pelaajan tiedot-->
                     <span id="player-name">{{session.get('username') }}</span>
-                    <span id="player-score">0 pts</span>
+                    <span id="player-score">{{ total_score }} pts</span>
                 </div>
             </div>
                 </a>
@@ -41,7 +42,10 @@
         
         <div class="m_CenterDiv">
                 
-            <div class="m_row1">Kuva tähän peleistä poikki viivalla?</div>
+            <div class="m_row1">
+                <h2>Päivää, niin kutsuttu {{ session.get('username') }}!</h2>
+                <p>Jos se on oikea nimesi...</p>
+            </div>
 
             <div class="m_row2"> <!--Games button-->
                 <form class="name_form" action="/games" method="post">
