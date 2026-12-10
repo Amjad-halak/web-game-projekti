@@ -306,6 +306,27 @@ body {
     text-align: center;
 }
 
+.p_range {
+    width: 100%;
+    height: 20px;
+    background-color: #343641;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+#p_range_fill {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: var(--neon-green);
+    transition: left 0.3s, width 0.3s;
+}
+
+#p_range_text {
+    color: var(--neon-green);
+    font-size: 20px;
+}
 
 .name_input {
     padding: 10px;
@@ -394,3 +415,62 @@ body {
 }
 
 #player-score { color: var(--neon-green); }
+
+/*voitto näytön ja uudelleen aloitus css*/
+
+#again-btn, .back-link {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--neon-green);
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+#again-btn:hover {
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+.back-link {
+    background-color: var(--neon-pink);
+    margin-left: 10px;
+}
+
+.back-link:hover {
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+
+/*loppu ikkuna*/
+#overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(13, 14, 21, 0.9);
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+.overlay-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--neon-pink);
+    border-radius: 8px;
+    padding: 30px 40px;
+    text-align: center;
+    box-shadow: 0 0 25px var(--neon-pink);
+}
+
+#overlay-title {
+    color: var(--neon-green);
+    font-size: 32px;
+    margin-top: 0;
+}

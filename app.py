@@ -52,7 +52,7 @@ def games():
 
 @app.route('/epeli', methods=['POST', 'GET'])
 def epeli():
-    diff = request.args.get("diff", "easy").capitalize #oletusarvo helppo ja hakee vaikeustason URL parametristä
+    diff = request.args.get("diff", "easy").capitalize() #oletusarvo helppo ja hakee vaikeustason URL parametristä
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         avatar = request.form.get('avatar')
@@ -61,7 +61,6 @@ def epeli():
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
     session["epeli_answer"] = generate_answer(diff) 
-
     session["epeli_diff"] = diff
     session["epeli_lives"] = 5
     session["epeli_end"] = False
@@ -72,11 +71,36 @@ def epeli():
 
 @app.route('/api/epeli/guess', methods=["POST"])
 def epeli_guess():
-    data = request.get_json() #vastaaan otetaan json data
-    guess = data.get("guess") 
-    answer = session.get("epeli_answer") #hakee oikean vastauksen
+
+    #jos peli on ohi niin ei enään arvauksia
+    if session["epeli_end"]:
+        return jsonify({"error": "Game is over"}), 400
+
+    #pelaajan arvaus
+    data = request.get_json()
+    guess = data.get("guess")
+
+    #haetaan oikea vastaus sessionista
+    answer = session.get("epeli_answer")
+
     result = attempt(guess, answer)
-    return jsonify({"result": result})
+
+    #väärä arvaus -hp
+    if guess != answer:
+        session["epeli_lives"] -= 1
+
+    if guess == answer:
+        session["epeli_end"] = True
+
+    elif session["epeli_lives"] == 0:
+        session["epeli_end"] = True
+        result = f"Game Over! Answer: {answer}"
+
+    return jsonify({
+        "result": result,
+        "lives": session["epeli_lives"],
+        "end": session["epeli_end"]
+    })
 
 @app.route('/ShbShb', methods=['POST', 'GET'])
 def ShbShb():
