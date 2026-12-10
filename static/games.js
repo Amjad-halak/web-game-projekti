@@ -6,25 +6,25 @@ const gameRoutes = {
     game3: "/minigame"     // Jussi 
 };
 
-function loadScore() {
-    const scoreText = document.getElementById("player-score");
-    const nameText = document.getElementById("player-name");
-    const playerName = (nameText ? nameText.textContent.trim() : "") || localStorage.getItem("nickname") || "pelaaja";
+const pisteetTeksti = document.getElementById("player-score");
+const nimiTeksti    = document.getElementById("player-name");
+const pelaajaNimi   = (nimiTeksti ? nimiTeksti.textContent.trim() : "") || localStorage.getItem("nickname") || "pelaaja";
 
-    fetch("/api/player", {
+// هي لجلب النقاط تبع الاعب من السيرفر 
+async function haePisteet() {
+    const vastaus = await fetch("/api/player", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nickname: playerName })
-    })
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-        if (scoreText && data.total_score !== undefined) {
-            scoreText.textContent = data.total_score + " pts";
-        }
+        body: JSON.stringify({ nickname: pelaajaNimi })
     });
-}
-loadScore();
 
+    const data = await vastaus.json();
+    pisteetTeksti.textContent = data.total_score + " pts";
+}
+haePisteet();   // نستدعي مباشره لحتي تظهر النقاط اول ما يفتح الصفحه 
+
+
+//بهي الداله منختار الصعوبه  من خلال (remove , add)
 function setupDifficultyButtons() {
     const diffButtons = document.querySelectorAll(".diff-btn");
     for (const btn of diffButtons) {
@@ -39,6 +39,7 @@ function setupDifficultyButtons() {
 }
 setupDifficultyButtons();
 
+//تشغيل اللعبه وحفظ الاعدادات 
 function setupStartButtons() {
     const startButtons = document.querySelectorAll(".start-btn");
     for (const btn of startButtons) {
