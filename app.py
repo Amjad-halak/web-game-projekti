@@ -25,21 +25,20 @@ def tallenna_pisteet(data):
 #etusivu ja nimen kysely sivu
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html") #renderöi etusivun
 
-#mainmenu kopioikaa tämä ja vaihtakaa menut johonkin toiseen jos haluatte linkittää uuden sivun
+
 @app.route('/menu', methods=['POST', 'GET'])
 def mainmenu():
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         avatar = request.form.get('avatar')
         if username:
-            session['username'] = username
+            session['username'] = username #session muistaa nimen sivujen vaihdon välillä
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
-    return render_template('mainmenu.html')
+    return render_template('mainmenu.html') 
 
-#games sivu
 @app.route('/games', methods=['POST', 'GET'])
 def games():
     if request.method == 'POST':
@@ -53,7 +52,7 @@ def games():
 
 @app.route('/epeli', methods=['POST', 'GET'])
 def epeli():
-    diff = request.args.get("diff", "Easy") #oletusarvo helppo ja hakee vaikeustason URL parametristä
+    diff = request.args.get("diff", "easy").capitalize() #oletusarvo helppo ja hakee vaikeustason URL parametristä
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         avatar = request.form.get('avatar')
@@ -61,7 +60,47 @@ def epeli():
             session['username'] = username
         if avatar in ['apina1.jpg', 'apina2.jpg', 'apina3.jpg', 'apina4.jpg']:
             session['avatar'] = avatar
-    return render_template('epeli.html', diff = diff)  #renderöi pelisivun ja välittää vaikeustason HTML pohjalle.
+    session["epeli_answer"] = generate_answer(diff) 
+    session["epeli_diff"] = diff
+    session["epeli_lives"] = 5
+    session["epeli_end"] = False
+
+
+
+    return render_template('epeli.html', diff = diff)  #välittää vaikeustason
+
+@app.route('/api/epeli/guess', methods=["POST"])
+def epeli_guess():
+
+    #jos peli on ohi niin ei enään arvauksia
+    if session["epeli_end"]:
+        return jsonify({"error": "Game is over"}), 400
+
+    #pelaajan arvaus
+    data = request.get_json()
+    guess = data.get("guess")
+
+    #haetaan oikea vastaus sessionista
+    answer = session.get("epeli_answer")
+
+    result = attempt(guess, answer)
+
+    #väärä arvaus -hp
+    if guess != answer:
+        session["epeli_lives"] -= 1
+
+    if guess == answer:
+        session["epeli_end"] = True
+
+    elif session["epeli_lives"] == 0:
+        session["epeli_end"] = True
+        result = f"Game Over! Answer: {answer}"
+
+    return jsonify({
+        "result": result,
+        "lives": session["epeli_lives"],
+        "end": session["epeli_end"]
+    })
 
 @app.route('/ShbShb', methods=['POST', 'GET'])
 def ShbShb():
@@ -138,8 +177,10 @@ def lisaa_pisteet():
 
     for pelaaja in data["players"]:
         if pelaaja["nickname"].lower() == nimi.lower():
+            # Lisätään pisteet kokonaispottiin
             pelaaja["total_score"] += saadut_pisteet
 
+            # Päivitetään pelikohtaiset tilastot
             if peli not in pelaaja["games"]:
                 pelaaja["games"][peli] = {"best_score": 0, "played": 0}
 
@@ -164,8 +205,6 @@ def hae_pistetaulukko():
     pelaajat.sort(key=lambda p: p["total_score"], reverse=True)
     return jsonify(pelaajat[:10])
 
-
-# ---------- Hamiltonian Path & Scoreboard ----------
 @app.route("/api/minigame/board", methods=["GET"])
 def get_minigame_board():
     difficulty = request.args.get("difficulty", "easy")

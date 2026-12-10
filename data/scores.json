@@ -3,15 +3,15 @@
     {
       "nickname": "e",
       "avatar": "avatar1",
-      "total_score": 0,
+      "total_score": 140,
       "games": {
         "game1": {
-          "best_score": 0,
-          "played": 0
+          "best_score": 10,
+          "played": 2
         },
         "game2": {
-          "best_score": 0,
-          "played": 0
+          "best_score": 20,
+          "played": 9
         }
       }
     },
@@ -27,6 +27,36 @@
         "game2": {
           "best_score": 0,
           "played": 0
+        }
+      }
+    },
+    {
+      "nickname": "Elias",
+      "avatar": "avatar1",
+      "total_score": 0,
+      "games": {
+        "game1": {
+          "best_score": 0,
+          "played": 0
+        },
+        "game2": {
+          "best_score": 0,
+          "played": 0
+        }
+      }
+    },
+    {
+      "nickname": "Toni",
+      "avatar": "avatar1",
+      "total_score": 100,
+      "games": {
+        "game1": {
+          "best_score": 0,
+          "played": 0
+        },
+        "game2": {
+          "best_score": 30,
+          "played": 13
         }
       }
     }
