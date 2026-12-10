@@ -33,15 +33,19 @@
     {
       "nickname": "Elias",
       "avatar": "avatar1",
-      "total_score": 0,
+      "total_score": 130,
       "games": {
         "game1": {
           "best_score": 0,
           "played": 0
         },
         "game2": {
-          "best_score": 0,
-          "played": 0
+          "best_score": 20,
+          "played": 2
+        },
+        "minigame": {
+          "best_score": 30,
+          "played": 5
         }
       }
     },
