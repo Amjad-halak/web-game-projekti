@@ -35,6 +35,7 @@
     margin-bottom: 10px;
 }
 
+
 #cat-box {
     display: flex;
     justify-content: center;
@@ -47,8 +48,8 @@
 
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25%      { transform: translateX(-8px); }
-    75%      { transform: translateX(8px); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
 }
 
 #cat-face {
@@ -87,18 +88,18 @@
     border: 3px solid var(--c);
     border-radius: 14px;
     opacity: 0.55;
-    transition: background-color 0.08s, box-shadow 0.08s,
-                opacity 0.08s, transform 0.08s;
+    /* cursor: pointer;  هون */
+    transition: background-color 0.08s, box-shadow 0.08s, opacity 0.08s, transform 0.08s;
 }
 
-.pad.green  { --c: #39FF14; }
-.pad.pink   { --c: #FF10F0; }
-.pad.cyan   { --c: #00F5D4; }
+.pad.green { --c: #39FF14; }
+.pad.pink { --c: #FF10F0; }
+.pad.cyan { --c: #00F5D4; }
 .pad.yellow { --c: #FFE600; }
 .pad.orange { --c: #FF5E00; }
 .pad.purple { --c: #B537F2; }
-.pad.blue   { --c: #1F51FF; }
-.pad.red    { --c: #FF073A; }
+.pad.blue { --c: #1F51FF; }
+.pad.red { --c: #FF073A; }
 
 .pad.off {
     display: none;
@@ -112,8 +113,8 @@ body.smash .pad.lit {
     transform: scale(1.06);
 }
 
-.pad,
-#cat-face {
+
+.pad, #cat-face {
     cursor: url("/static/img/slipper.png") 16 16, pointer;
 }
 
@@ -128,9 +129,7 @@ body.smash .pad {
     opacity: 0.9;
 }
 
-#start-btn,
-#again-btn,
-.back-link {
+#start-btn, #again-btn, .back-link {
     display: inline-block;
     padding: 12px 30px;
     background-color: var(--neon-green);
@@ -163,8 +162,7 @@ body.smash .pad {
     box-shadow: 0 0 15px var(--neon-pink);
 }
 
-#overlay,
-#cat-warning {
+#overlay, #cat-warning {
     position: fixed;
     inset: 0;
     z-index: 1000;
@@ -209,4 +207,8 @@ body.smash .pad {
     font-weight: bold;
     font-size: 16px;
     cursor: pointer;
+}
+
+#cat-warning button:hover {
+    box-shadow: 0 0 12px var(--neon-pink);
 }

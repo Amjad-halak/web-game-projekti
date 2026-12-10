@@ -1,17 +1,20 @@
-"use strict"
+"use strict";
 
-const scoreText = document.getElementById("player-score");
-        const nameText = document.getElementById("player-name");
-        const playerName = nameText.textContent.trim() || "pelaaja";
+const pisteetTeksti = document.getElementById("player-score");
+const nimiTeksti    = document.getElementById("player-name");
+const pelaajaNimi   = (nimiTeksti ? nimiTeksti.textContent.trim() : "") || localStorage.getItem("nickname") || "pelaaja";
 
-        fetch("/api/player", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nickname: playerName })
-        })
-        .then(function (res) { return res.json(); })
-        .then(function (data) {
-            if (data.total_score !== undefined) {
-                scoreText.textContent = data.total_score + " pts";
-            }
-        });
+// هي لجلب النقاط تبع الاعب من السيرفر 
+async function haePisteet() {
+    const vastaus = await fetch("/api/player", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nickname: pelaajaNimi })
+    });
+
+    const data = await vastaus.json();
+    if (pisteetTeksti && data.total_score !== undefined) {
+        pisteetTeksti.textContent = data.total_score + " pts";
+    }
+}
+haePisteet();   // نستدعي مباشره لحتي تظهر النقاط اول ما يفتح الصفحه
